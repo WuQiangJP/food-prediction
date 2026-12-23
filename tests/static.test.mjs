@@ -9,7 +9,12 @@ test("page has Japanese and English controls and no remote runtime dependency", 
   const html = await read("index.html");
   assert.match(html, /data-language="ja"/);
   assert.match(html, /data-language="en"/);
-  assert.doesNotMatch(html, /https?:\/\//);
+  // External *resource* loads stay forbidden; a documentation hyperlink is allowed but must be safe.
+  assert.doesNotMatch(html, /<(?:script|link|img|iframe|source)[^>]+(?:src|href)="https?:\/\//i);
+  for (const link of html.match(/<a [^>]*href="https?:\/\/[^"]+"[^>]*>/gi) ?? []) {
+    assert.match(link, /rel="noopener noreferrer"/i, `external link needs rel=noopener: ${link}`);
+    assert.match(link, /target="_blank"/i, `external link should open in a new tab: ${link}`);
+  }
 });
 
 test("application source contains no credential or D1 integration", async () => {
