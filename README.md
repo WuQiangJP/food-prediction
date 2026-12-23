@@ -2,7 +2,7 @@
 
 Food photo recognition and calorie-range estimation that runs entirely inside the visitor's browser.
 
-[Live demo](https://foodprism.darkdragon.me) · [日本語の説明 / Japanese documentation](README.ja.md)
+[Live demo](https://foodprism.darkdragon.me) · [日本語](README.ja.md)
 
 ---
 
