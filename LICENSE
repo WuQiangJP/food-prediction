@@ -2,11 +2,6 @@ MIT License
 
 Copyright (c) 2026 Austin Wu
 
-This license covers the original source code authored for this project
-(HTML, CSS, JavaScript, tests and documentation). It does not cover the
-third-party model weights, the bundled WebAssembly runtime, or the class
-taxonomy shipped with them. See NOTICE.md for those terms.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
