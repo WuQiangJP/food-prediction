@@ -4,6 +4,16 @@
 This file records where the model and data come from, their licensing status, and the intended use.
 This project is a personal learning and academic presentation demo.
 
+## 0. LICENSE 适用范围 / Scope of the LICENSE
+
+- 本仓库的 [MIT License](LICENSE) **只覆盖本项目原创的源代码**（HTML、CSS、JavaScript、测试与文档）。
+- The [MIT License](LICENSE) in this repository covers **only the original source code authored for this project** (HTML, CSS, JavaScript, tests and documentation).
+- 以下内容**不在** MIT 许可范围内，各自遵循其原有条款 / The following are **not** covered by the MIT license and keep their own terms:
+  - `models/mobilenet_v2_food101.onnx` — 模型权重，见第 1 节 / model weights, see section 1
+  - `vendor/onnxruntime/` — ONNX Runtime Web 1.31.1，MIT，版权归 Microsoft / copyright Microsoft
+  - Food-101 的 101 个类别名称与数据条款 / the Food-101 class names and dataset terms, see section 2
+  - 营养成分表数据，见第 3 节 / nutrition table data, see section 3
+
 ## 1. 识别模型 / Recognition model
 
 - 结构：MobileNetV2，在 Food-101 的 101 个类别上微调。

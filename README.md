@@ -15,6 +15,16 @@ Food photo recognition and calorie-range estimation that runs entirely inside th
 
 No backend, no database, no uploads, no analytics.
 
+## Screenshots
+
+Homepage. English by default, a Japanese toggle in the header, and a link to the Japanese documentation in the footer.
+
+![Homepage](docs/home.png)
+
+Recognition result. Five candidates with confidences, the chosen dish highlighted, and the calorie range for a 200 g portion.
+
+![Recognition result](docs/result.png)
+
 ## Why it exists
 
 An academic coursework demo (2026, Tokyo) asking one question: can a food classifier plus an official nutrition table be shipped as a plain static page, with inference running on the visitor's machine, and stay honest about what it does not know?
@@ -96,6 +106,12 @@ tests/                     Node test suite
 - Nutrition values: Japanese Standard Tables of Food Composition (8th edition, 2023 supplement), MEXT. Processed and re-published here under the Public Data Terms of Use; attribution string: 「日本食品標準成分表（八訂）増補2023年（文部科学省）を加工して作成」.
 - Class taxonomy: Food-101 (Bossard et al., ECCV 2014).
 - Model weights and licensing: see [NOTICE.md](NOTICE.md) and [SOURCES.md](SOURCES.md).
+
+## License
+
+Source code in this repository is released under the MIT License, see [LICENSE](LICENSE).
+
+The model weights (`models/mobilenet_v2_food101.onnx`), the bundled WebAssembly runtime under `vendor/onnxruntime/`, and the Food-101 class taxonomy are **not** covered by that license and keep their own terms, see [NOTICE.md](NOTICE.md).
 
 ## Documentation
 
