@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Academic food photo recognition and calorie estimation demo">
+  <title>Food Prism | 学術デモ</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow" data-i18n="eyebrow">学術プロジェクト / Academic project</p>
+        <h1>Food Prism</h1>
+        <p class="subtitle" data-i18n="subtitle">写真から食品を確認し、カロリーの幅を試算するデモ</p>
+      </div>
+      <div class="language-switch" role="group" aria-label="Language / 言語">
+        <button type="button" class="language-button is-active" data-language="ja" aria-pressed="true">日本語</button>
+        <button type="button" class="language-button" data-language="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="notice" aria-labelledby="notice-title">
+      <div>
+        <h2 id="notice-title" data-i18n="noticeTitle">デモ用データのお知らせ</h2>
+        <p data-i18n="noticeBody">栄養値は日本食品標準成分表（八訂）増補2023年（文部科学省）を加工して作成しています。認識は MobileNetV2 をこのブラウザー内で実行します。</p>
+      </div>
+      <span class="status-badge" data-i18n="modelBadge">Food-101 / 101 クラス（ローカル推論）</span>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="panel" aria-labelledby="photo-title">
+        <div class="section-heading">
+          <span class="step-number">01</span>
+          <div>
+            <h2 id="photo-title" data-i18n="photoTitle">写真を選ぶ</h2>
+            <p data-i18n="photoDescription">画像はこのブラウザー内だけで処理されます。</p>
+          </div>
+        </div>
+
+        <label class="upload-zone" for="photo-input" id="upload-zone">
+          <input id="photo-input" type="file" accept="image/*">
+          <span class="upload-icon" aria-hidden="true">＋</span>
+          <strong data-i18n="uploadAction">写真を選択</strong>
+          <span data-i18n="uploadHint">JPG、PNG など / 最大 10 MB</span>
+        </label>
+        <p id="file-error" class="form-message" role="alert" hidden></p>
+
+        <div id="preview-container" class="preview-container" hidden>
+          <img id="photo-preview" alt="選択した食品写真 / Selected food">
+          <div class="file-meta">
+            <span id="file-name"></span>
+            <button id="clear-photo" type="button" class="text-button" data-i18n="clearPhoto">写真を削除</button>
+          </div>
+        </div>
+
+        <button id="recognize-button" type="button" class="primary-button" disabled data-i18n="recognizeAction">写真を認識</button>
+        <p id="model-message" class="model-message" role="status" aria-live="polite" data-i18n="modelIdle">写真を選択すると認識できます。処理はこのブラウザー内で完結します。</p>
+        <ul id="model-candidates" class="model-candidates" aria-label="認識候補 / Recognition candidates" hidden></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="confirm-title">
+        <div class="section-heading">
+          <span class="step-number">02</span>
+          <div>
+            <h2 id="confirm-title" data-i18n="confirmTitle">食品と分量を確認</h2>
+            <p data-i18n="confirmDescription">認識結果ではなく、手動で選択して計算フローを確認できます。</p>
+          </div>
+        </div>
+
+        <form id="nutrition-form" novalidate>
+          <label class="field-label" for="food-select" data-i18n="foodLabel">食品</label>
+          <select id="food-select" name="food" required></select>
+
+          <label class="field-label" for="portion-input" data-i18n="portionLabel">分量（g）</label>
+          <input id="portion-input" name="portion" type="number" min="1" max="2000" step="any" value="150" inputmode="numeric" required>
+          <p class="field-hint" data-i18n="portionHint">1〜2000 g の整数または小数を入力できます。</p>
+          <p id="form-error" class="form-message" role="alert" hidden></p>
+
+          <button type="submit" class="primary-button" data-i18n="calculateAction">カロリーの幅を計算</button>
+        </form>
+      </section>
+    </div>
+
+    <section id="result-panel" class="result-panel" aria-labelledby="result-title" hidden>
+      <div class="section-heading">
+        <span class="step-number">03</span>
+        <div>
+          <h2 id="result-title" data-i18n="resultTitle">計算結果</h2>
+          <p data-i18n="resultDescription">入力した分量と、食品成分表にもとづく参考値から算出した概算です。</p>
+        </div>
+      </div>
+      <div class="result-content">
+        <div>
+          <p id="result-food" class="result-food"></p>
+          <p id="result-portion" class="result-portion"></p>
+        </div>
+        <p id="result-calories" class="result-calories"></p>
+      </div>
+      <p id="result-formula" class="formula"></p>
+      <p class="disclaimer" data-i18n="resultDisclaimer">この値は食品成分表をもとにした推定値です。医療・栄養指導・正確な摂取量の判定には使用できません。</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer">ローカル処理 / 写真はアップロードされません / モデル: MobileNetV2 + Food-101（Bossard et al., ECCV 2014）</p>
+    <p class="footer-doc-link">
+      <a href="https://github.com/WuQiangJP/food-prediction/blob/main/README.ja.md" target="_blank" rel="noopener noreferrer">日本語の説明を読む / Read this project in Japanese</a>
+    </p>
+  </footer>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

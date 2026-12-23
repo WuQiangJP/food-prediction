@@ -1,0 +1,17 @@
+{
+  "name": "food-prism-academic-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check src/app.js && node --check src/nutrition.js && node --check src/model-adapter.js && node --check src/preprocess.js && node --check src/food101.js && node --check data/foods.js",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
